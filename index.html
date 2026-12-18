@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kumasi Market - Buy & Sell</title>
+  <link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0a7a42">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5}
@@ -91,5 +93,6 @@ msg.textContent="Posted successfully! ✅";e.target.reset();loadListings();
 });
 loadListings();
 </script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js")}</script>
 </body>
 </html>
