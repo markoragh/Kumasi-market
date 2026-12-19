@@ -11,7 +11,18 @@
 
 <dialog id="authDlg"><h2>Sign Up / Login</h2><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ letters)"><button id="signupBtn">Create Account</button><button id="loginBtn" style="background:#2563eb">Login</button><button onclick="authDlg.close()" style="background:#666">Cancel</button></dialog>
 
-<dialog id="postDlg"><h2>Post Product Free</h2><input id="name" placeholder="Product name"><input id="price" type="number" placeholder="Price GH₵"><input id="loc" placeholder="Location e.g. Adum, Kumasi"><select id="emoji"><option>📱</option><option>👟</option><option>👗</option><option>🍔</option><option>🚗</option><option>🏠</option><option>💻</option><option>🛋️</option></select><input id="phone" placeholder="WhatsApp e.g. 2335XXXXXXXX"><button id="postBtn">Post Now</button><button onclick="postDlg.close()" style="background:#666">Cancel</button></dialog>
+<dialog id="postDlg"><h2>Post Product Free</h2><input id="name" placeholder="Product name"><input id="price" type="number" placeholder="Price GH₵"><input id="loc" placeholder="Location e.g. Adum, Kumasi"><select id="emoji"><option>📱</option><option>👟</option><option>👗</option><option>🍔</option><option>🚗</option><option>🏠</option><option>💻</option><option>🛋️</option></select><input id="phone" placeholder="WhatsApp e.g. 2335XXXXXXXX"><button id="postBtn">Post Now</button><button onclick="postDlg.close()" style="background:#666">Cancel</button></dialog><div id="terms" style="display:none;position:fixed;inset:0;background:white;z-index:99;padding:20px;overflow:auto">
+<button onclick="terms.style.display='none'">← Back</button>
+<h2>Terms & Conditions - Markoragh Market</h2>
+<p><b>1. We are only a marketplace.</b> Markoragh Market connects buyers and sellers. We do not own, sell, or deliver products.</p>
+<p><b>2. No advance payment.</b> Never send MoMo before seeing the product. Meet in a public place in Kumasi, inspect first, then pay.</p>
+<p><b>3. Sellers must be truthful.</b> Post real photos, real price, real location. Fake products = account banned permanently.</p>
+<p><b>4. Prohibited items:</b> Stolen goods, weapons, drugs, fake money, and illegal items are banned.</p>
+<p><b>5. Your responsibility.</b> Buyers and sellers deal at their own risk. Markoragh Market is not responsible for loss, fraud, or damaged goods.</p>
+<p><b>6. Report scams.</b> If a seller asks for advance MoMo, do not pay. Report their number to us.</p>
+<p>By using this app, you agree to these terms.</p>
+</div>
+<p style="text-align:center;padding:10px"><a href="#" onclick="terms.style.display='block';return false">Terms & Conditions</a></p>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
