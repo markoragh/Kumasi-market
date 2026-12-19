@@ -46,7 +46,7 @@ profileBtn.onclick=()=>user?confirm("Logout?")&&signOut(auth):authDlg.showModal(
 plusBtn.onclick=()=>user?postDlg.showModal():(alert("Sign up first for security"),authDlg.showModal());
 signupBtn.onclick=async()=>{try{await createUserWithEmailAndPassword(auth,email.value,pass.value);authDlg.close();alert("Account created 🎉")}catch(e){alert(e.message)}};
 loginBtn.onclick=async()=>{try{await signInWithEmailAndPassword(auth,email.value,pass.value);authDlg.close();alert("Welcome back 🎉")}catch(e){alert(e.message)}};
-postBtn.onclick=async()=>{try{await addDoc(collection(db,"products"),{name:name.value,price:Number(price.value),loc:loc.value,emoji:emoji.value,phone:phone.value,ownerId:user.uid,ownerEmail:user.email,createdAt:serverTimestamp()});postDlg.close();alert("Posted for everyone 🎉")}catch(e){alert(e.message)}};
+postBtn.onclick=async()=>{try{await addDoc(collection(db,"products"),{name:document.getElementById('name').value,price:Number(price.value),loc:loc.value,emoji:emoji.value,phone:phone.value,ownerId:user.uid,ownerEmail:user.email,createdAt:serverTimestamp()});postDlg.close();alert("Posted for everyone 🎉")}catch(e){alert(e.message)}};
 function render(){var s=q.value.toLowerCase();grid.innerHTML=products.filter(function(p){return p.name.toLowerCase().includes(s)}).map(function(p){return '<div class="card"><div class="pic">'+p.emoji+'</div><div><b>'+p.name+'</b><p class="price">GHS '+p.price.toLocaleString()+'</p><p>'+p.loc+'</p><button>WhatsApp '+p.phone+'</button></div></div>'}).join("")||"<p>No products yet. Tap + to post first!</p>"}
 q.oninput=render;
 onSnapshot(query(collection(db,"products"),),snap=>{products=snap.docs.map(d=>d.data());render()});
