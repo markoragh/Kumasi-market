@@ -1,99 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="apple-touch-icon" href="icon-192.png">
+<html lang="en"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Markoragh Market - Buy & Sell</title>
-  <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0a7a42">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#16a34a">
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5}
-header{background:#0a7a42;color:white;padding:18px;text-align:center}
-.search{padding:15px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-input,select,textarea{padding:11px;border:1px solid #ccc;border-radius:8px;width:100%;box-sizing:border-box}
-.search input,.search select{width:auto;min-width:180px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px;padding:15px}
-.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0002}
-.card img{width:100%;height:180px;object-fit:cover;background:#ddd}
-.card div{padding:12px}
-.price{color:#0a7a42;font-weight:bold;font-size:20px}
-.btn{background:#0a7a42;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:bold}
-.wa{display:block;text-align:center;background:#25D366;color:white;padding:11px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:10px}
-form{background:white;max-width:520px;margin:20px auto;padding:20px;border-radius:12px;display:grid;gap:10px}
-</style>
-</head>
-<body>
-<header><h1>Kumasi Market</h1><p>Buy and sell in Ghana</p></header>
-
-<div class="search">
-<input id="search" placeholder="Search phones, cars...">
-<select id="filter"><option value="">All Categories</option><option>Phones</option><option>Cars</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Other</option></select>
-<button class="btn" onclick="loadListings()">Search</button>
-</div>
-
-<div class="grid" id="listings">Loading...</div>
-
-<form id="postForm">
-<h2>Post an Advert - Free</h2>
-<input id="title" placeholder="Title e.g. iPhone 12" required>
-<textarea id="description" placeholder="Description"></textarea>
-<input id="price" type="number" placeholder="Price GH₵" required>
-<select id="category"><option>Phones</option><option>Cars</option><option>Electronics</option><option>Fashion</option><option>Home</option><option>Other</option></select>
-<input id="loc" placeholder="Location e.g. Kumasi, Adum" required>
-<input id="seller_name" placeholder="Your name" required>
-<input id="phone" placeholder="Phone / WhatsApp e.g. 024..." required>
-<input id="photo" type="file" accept="image/*">
-<button class="btn">Post Advert</button>
-<p id="msg"></p>
-</form>
-
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f3f4f6;padding-bottom:80px}
+header{background:#fff;padding:14px;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:bold}.logo span{color:#16a34a}
+.search{width:100%;padding:12px;border-radius:25px;border:1px solid #ddd;margin-top:10px}
+.cats{display:flex;gap:16px;overflow:auto;padding:14px;background:#fff}
+.cat{text-align:center;min-width:64px;cursor:pointer}.cat i{display:block;font-size:28px;background:#dcfce7;border-radius:50%;width:56px;height:56px;line-height:56px;margin:auto;font-style:normal}
+.banner{margin:14px;background:linear-gradient(135deg,#16a34a,#f59e0b);color:#fff;padding:22px;border-radius:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.card{background:#fff;border-radius:16px;overflow:hidden}.pic{height:130px;display:grid;place-items:center;font-size:64px;background:#fef3c7}
+.card div{padding:10px}.price{color:#16a34a;font-weight:bold;font-size:18px}
+button{background:#16a34a;color:#fff;border:0;padding:10px;border-radius:10px;width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd}
+nav b{font-size:22px;text-align:center;cursor:pointer}nav small{display:block;font-size:11px}
+.plus{background:#16a34a;color:#fff;width:54px;height:54px;border-radius:50%;line-height:54px;margin-top:-28px}
+dialog{border:0;border-radius:18px;width:92%;max-width:420px}input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
+h2{padding:0 14px}
+</style></head><body>
+<header><div class="logo">markoragh <span>MARKET</span></div>
+<input class="search" id="q" placeholder="🔍 Search phones, shoes, food..." oninput="render()"></header>
+<div class="cats" id="cats"></div>
+<div class="banner"><h1>Buy & Sell in Kumasi 🇬🇭</h1><p>Post free. Chat seller on WhatsApp.</p></div>
+<h2>🔥 Trending Now</h2><div class="grid" id="grid"></div>
+<nav><b>🏠<small>Home</small></b><b>🔍<small>Search</small></b><b class="plus" onclick="dlg.showModal()">+</b><b>💬<small>Chats</small></b><b>👤<small>Profile</small></b></nav>
+<dialog id="dlg"><h2>Post Product Free</h2>
+<input id="name" placeholder="Product name e.g. iPhone 12">
+<input id="price" type="number" placeholder="Price GH₵">
+<input id="loc" placeholder="Location e.g. Adum, Kumasi">
+<select id="emoji"><option>📱</option><option>👟</option><option>👗</option><option>🍔</option><option>🚗</option><option>🏠</option><option>💻</option><option>🛋️</option></select>
+<input id="phone" placeholder="WhatsApp number e.g. 2335XXXXXXXX">
+<button onclick="post()">Post Now</button><p><button onclick="dlg.close()" style="background:#666">Cancel</button></p></dialog>
 <script>
-const supabaseClient = supabase.createClient(
-"https://pxyfobobgpkisfvnbsuv.supabase.co",
-"sb_publishable_TpNkaXSKSsHXDJJCbA1xlg_KsXelv_z"
-);
-const v=id=>document.getElementById(id).value;
-
-async function loadListings(){
-let q=supabaseClient.from("listings").select("*").order("created_at",{ascending:false});
-if(v("search")) q=q.ilike("title","%"+v("search")+"%");
-if(v("filter")) q=q.eq("category",v("filter"));
-const {data,error}=await q;
-const box=document.getElementById("listings");
-if(error){box.innerHTML="Error: "+error.message;return;}
-if(!data.length){box.innerHTML="<p>No listings yet. Be first to post!</p>";return;}
-box.innerHTML=data.map(item=>{
-let phone=(item.phone||"").replace(/\D/g,"");
-if(phone.startsWith("0")) phone="233"+phone.slice(1);
-return `<div class="card"><img src="${item.image_url||'https://via.placeholder.com/400x300?text=No+Photo'}">
-<div><h3>${item.title}</h3><p class="price">GH₵ ${item.price}</p>
-<p>${item.description||""}</p><p>📍 ${item.location||""}</p><p>👤 ${item.seller_name||""}</p>
-<a class="wa" target="_blank" href="https://wa.me/${phone}?text=Hello, I saw your ${encodeURIComponent(item.title)} on Kumasi Market">Chat on WhatsApp</a>
-</div></div>`}).join("");
-}
-
-document.getElementById("postForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const msg=document.getElementById("msg");msg.textContent="Posting...";
-let image_url="";
-const file=document.getElementById("photo").files[0];
-if(file){
-const name=Date.now()+"-"+file.name.replace(/\s/g,"_");
-const {error:upErr}=await supabaseClient.storage.from("listing_images").upload(name,file);
-if(upErr){msg.textContent="Photo error: "+upErr.message;return;}
-image_url=supabaseClient.storage.from("listing_images").getPublicUrl(name).data.publicUrl;
-}
-const {error}=await supabaseClient.from("listings").insert({
-title:v("title"),description:v("description"),price:v("price"),category:v("category"),
-location:v("loc"),seller_name:v("seller_name"),phone:v("phone"),image_url:image_url,is_boosted:false
-});
-if(error){msg.textContent="Error: "+error.message;return;}
-msg.textContent="Posted successfully! ✅";e.target.reset();loadListings();
-});
-loadListings();
-</script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js")}</script>
-</body>
-</html>
+let cats=[["📱","Phones"],["👗","Fashion"],["🚗","Cars"],["🏠","Property"],["💻","Electronics"],["🍔","Food"],["🛋️","Furniture"],["⚽","Sports"]];
+catsEl=document.getElementById('cats');cats.forEach(c=>catsEl.innerHTML+=<div class="cat"><i>${c[0]}</i>${c[1]}</div>);
+let sample=[
+{name:"iPhone 12 Pro Max",price:4500,loc:"Adum, Kumasi",emoji:"📱",phone:"233500000000"},
+{name:"Nike Air Max",price:650,loc:"KNUST, Kumasi",emoji:"👟",phone:"233500000000"},
+{name:"Toyota Corolla 2019",price:145000,loc:"Asokwa, Kumasi",emoji:"🚗",phone:"233500000000"},
+{name:"2 Bedroom Apartment",price:1200,loc:"Ahodwo, Kumasi",emoji:"🏠",phone:"233500000000"}];
+let mine=JSON.parse(localStorage.getItem('products')||'[]');
+function render(){let s=q.value.toLowerCase();grid.innerHTML='';
+[...mine,...sample].filter(p=>p.name.toLowerCase().includes(s)).forEach(p=>{
+grid.innerHTML+=<div class="card"><div class="pic">${p.emoji}</div><div><b>${p.name}</b><p class="price">GH₵ ${Number(p.price).toLocaleString()}</p><p>📍 ${p.loc}</p><button onclick="window.open('https://wa.me/${p.phone}?text=I want ${encodeURIComponent(p.name)}')">💬 WhatsApp Seller</button></div></div>})}
+function post(){mine.unshift({name:name.value,price:price.value,loc:loc.value,emoji:emoji.value,phone:phone.value});
+localStorage.setItem('products',JSON.stringify(mine));dlg.close();render();alert('Posted! 🎉')}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
