@@ -7,7 +7,7 @@
 <div class="cats" id="cats"></div>
 <div class="banner"><h1>Buy & Sell in Kumasi 🇬🇭</h1><p id="userText">Sign up to post free</p></div>
 <h2>🔥 Trending Now</h2><div class="grid" id="grid">Loading...</div>
-<nav><b>🏠<small>Home</small></b><b onclick="q.focus()">🔍<small>Search</small></b><b class="plus" id="plusBtn">+</b><b>💬<small>Chats</small></b><b id="profileBtn">👤<small>Profile</small></b></nav>
+<nav><b>🏠<small>Home</small></b><b onclick="q.focus()">🔍<small>Search</small></b><b class="plus" id="plusBtn">+</b><b>💬<small onclick="contact.style.display='block' ">Chats</small></b><b id="profileBtn">👤<small>Profile</small></b></nav>
 
 <dialog id="authDlg"><h2>Sign Up / Login</h2><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ letters)"><button id="signupBtn">Create Account</button><button id="loginBtn" style="background:#2563eb">Login</button><button onclick="authDlg.close()" style="background:#666">Cancel</button></dialog>
 
@@ -23,7 +23,16 @@
 <p>By using this app, you agree to these terms.</p>
 </div>
 <p style="text-align:center;padding:10px"><a href="#" onclick="terms.style.display='block';return false">Terms & Conditions</a></p>
-
+<div id="contact" style="display:none;position:fixed;inset:0;background:white;z-index:99;padding:20px;overflow:auto">
+<button onclick="contact.style.display='none'">← Back</button>
+<h2>Contact Admin</h2>
+<p>Hi, I'm <b>Dennis</b>, admin of Markoragh Market.</p>
+<p>Message me to report a scam, remove a fake product, or for help posting.</p>
+<p><a href="https://wa.me/233535459338" target="_blank"><button style="background:#25D366;color:white;padding:14px;width:100%">WhatsApp Dennis: 0535459338</button></a></p>
+<p><a href="tel:+233535459338"><button style="padding:14px;width:100%">Call: 0535459338</button></a></p>
+<p><a href="mailto:dakoboah@gmail.com"><button style="padding:14px;width:100%">Email: dakoboah@gmail.com</a></button></p>
+<p><b>Warning:</b> I will never ask you to send MoMo to post a product. If someone does, it's a scam.</p>
+</div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
