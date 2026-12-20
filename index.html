@@ -6,7 +6,7 @@
 <header><div class="logo">markoragh <span>MARKET</span></div><input class="search" id="q" placeholder="🔍 Search products..."></header>
 <div class="cats" id="cats"></div>
 <div class="banner"><h1> Buy & Sell Across Ghana🇬🇭</h1><p id="userText">Sign up to become a verified seller</p></div>
-<h2>🔥 <button onclick="notifyMe()" style="background:#ff9800;color:white;padding:12px;border:0;border-radius:10px;width:92%;margin:10px">🔔 Notify me for all new products</button>Trending Now</h2><div class="grid" id="grid">Loading...</div>
+<h2>🔥 <button onclick="localStorage.notify=1;Notification.requestPermission().then(()=>alert('You will be notified for all new products'))" style="background:#ff9800;color:white;padding:12px;border:0;border-radius:10px;width:92%;margin:10px">🔔 Notify me for all new products</button>Trending Now</h2><div class="grid" id="grid">Loading...</div>
 <nav><b>🏠<small>Home</small></b><b onclick="q.focus()">🔍<small>Search</small></b><b class="plus" id="plusBtn">+</b><b>💬<small onclick="contact.style.display='block' ">Chats</small></b><b id="profileBtn">👤<small>Profile</small></b></nav>
 
 <dialog id="authDlg"><h2>Sign Up / Login</h2><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ letters)"><button id="signupBtn">Create Account</button><button id="loginBtn" style="background:#2563eb">Login</button><button onclick="authDlg.close()" style="background:#666">Cancel</button></dialog>
