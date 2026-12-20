@@ -5,13 +5,13 @@
 <body>
 <header><div class="logo">markoragh <span>MARKET</span></div><input class="search" id="q" placeholder="🔍 Search products..."></header>
 <div class="cats" id="cats"></div>
-<div class="banner"><h1>Buy & Sell in Kumasi 🇬🇭</h1><p id="userText">Sign up to post free</p></div>
+<div class="banner"><h1>Buy & Sell in Kumasi 🇬🇭</h1><p id="userText">Sign up to become a verified seller</p></div>
 <h2>🔥 Trending Now</h2><div class="grid" id="grid">Loading...</div>
 <nav><b>🏠<small>Home</small></b><b onclick="q.focus()">🔍<small>Search</small></b><b class="plus" id="plusBtn">+</b><b>💬<small onclick="contact.style.display='block' ">Chats</small></b><b id="profileBtn">👤<small>Profile</small></b></nav>
 
 <dialog id="authDlg"><h2>Sign Up / Login</h2><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ letters)"><button id="signupBtn">Create Account</button><button id="loginBtn" style="background:#2563eb">Login</button><button onclick="authDlg.close()" style="background:#666">Cancel</button></dialog>
 
-<dialog id="postDlg"><h2>Post Product Free</h2><input id="name" placeholder="Product name"><textarea id="desc" placeholder="Description: condition, size, details..."></textarea><input id="price" type="number" placeholder="Price GH₵"><input id="loc" placeholder="Location e.g. Adum, Kumasi"><select id="emoji"><option>📱</option><option>👟</option><option>👗</option><option>🍔</option><option>🚗</option><option>🏠</option><option>💻</option><option>🛋️</option></select><input id="phone" placeholder="WhatsApp e.g. 2335XXXXXXXX"><label>Product photo</label><input id="photo" type="file" accept="image/*"><button id="postBtn">Post Now</button><button onclick="postDlg.close()" style="background:#666">Cancel</button></dialog><div id="terms" style="display:none;position:fixed;inset:0;background:white;z-index:99;padding:20px;overflow:auto">
+<dialog id="postDlg"><h2>Post Product (Verified Sellers)</h2><input id="name" placeholder="Product name"><textarea id="desc" placeholder="Description: condition, size, details..."></textarea><input id="price" type="number" placeholder="Price GH₵"><input id="loc" placeholder="Location e.g. Adum, Kumasi"><select id="emoji"><option>📱</option><option>👟</option><option>👗</option><option>🍔</option><option>🚗</option><option>🏠</option><option>💻</option><option>🛋️</option></select><input id="phone" placeholder="WhatsApp e.g. 2335XXXXXXXX"><label>Product photo</label><input id="photo" type="file" accept="image/*"><button id="postBtn">Post Now</button><button onclick="postDlg.close()" style="background:#666">Cancel</button></dialog><div id="terms" style="display:none;position:fixed;inset:0;background:white;z-index:99;padding:20px;overflow:auto">
 <button onclick="terms.style.display='none'">← Back</button>
 <h2>Terms & Conditions - Markoragh Market</h2>
 <p><b>1. We are only a marketplace.</b> Markoragh Market connects buyers and sellers. We do not own, sell, or deliver products.</p>
@@ -32,7 +32,7 @@
 <p><a href="https://wa.me/'+n.trim().replace(/^0/,'233'));color:white;padding:14px;width:100%">WhatsApp Dennis: 0535459338</button></a></p>
 <p><a href="tel:+233535459338"><button style="padding:14px;width:100%">Call: 0535459338</button></a></p>
 <p><a href="mailto:dakoboah@gmail.com"><button style="padding:14px;width:100%">Email: dakoboah@gmail.com</a></button></p>
-<p><b>Warning:</b> I will never ask you to send MoMo to post a product. If someone does, it's a scam.</p>
+<p><b>Warning:</b> Only pay the GHS 30 verification fee to the official number shown in this app. Never pay anyone else.</p>
 </div>
   <dialog id="profileDlg"><h3>👤 My Profile</h3><p id="profileInfo"></p><button onclick="profileDlg.close();postDlg.showModal()">✅ Verify Seller / Pay GHS 30</button><br><br><button onclick="profileDlg.close();contact.style.display='block'">📞 Contact Admin</button><br><br><button onclick="alert('Sellers must be verified. Fake products will be removed and accounts banned.')">📜 Terms</button><br><br><button onclick="doLogout()">🚪 Logout</button><br><br><button onclick="profileDlg.close()">Close</button></dialog>
 <script type="module">
@@ -44,7 +44,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 window.delReport=async(id)=>deleteDoc(doc(db,"reports",id));let user=null,products=[];
   onAuthStateChanged(auth,u=>{if(u&&u.email=="dakoboah@gmail.com")onSnapshot(collection(db,"reports"),s=>{reportsBox.innerHTML="<h2>Reports ("+s.size+")</h2>"+s.docs.map(d=>"<p>"+d.data().reason+" | Product: "+d.data().productId+" | By: "+(d.data().by||"old")+" <button onclick=delReport('"+d.id+"')>Delete</button>"+"</p>").join("")})});
 [["📱","Phones"],["👗","Fashion"],["🚗","Cars"],["🏠","Property"],["💻","Electronics"],["🍔","Food"],["🛋️","Furniture"]].forEach(function(c){cats.innerHTML+='<div class="cat"><i>'+c[0]+'</i>'+c[1]+'</div>'});
-onAuthStateChanged(auth,u=>{user=u;userText.textContent=u?("Welcome "+u.email):"Sign up to post free"});
+onAuthStateChanged(auth,u=>{user=u;userText.textContent=u?("Welcome "+u.email):"Sign up to become a verified seller"});
 window.doLogout=async()=>{profileDlg.close();await signOut(auth)};profileBtn.onclick=async()=>{if(!user)return authDlg.showModal();let v=await getDoc(doc(db,'verifications',user.uid));profileInfo.textContent=user.email+' | Verification: '+(v.exists()?v.data().status:'not verified');profileDlg.showModal()};
 plusBtn.onclick=()=>user?postDlg.showModal():(alert("Sign up first for security"),authDlg.showModal());
 signupBtn.onclick=async()=>{try{await createUserWithEmailAndPassword(auth,email.value,pass.value);authDlg.close();alert("Account created 🎉")}catch(e){alert(e.message)}};
