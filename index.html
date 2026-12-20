@@ -22,6 +22,7 @@
 <p><b>6. Report scams.</b> If a seller asks for advance MoMo, do not pay. Report their number to us.</p>
 <p>By using this app, you agree to these terms.</p>
 </div>
+  <div id="reportsBox" style="padding:15px"></div
 <p style="text-align:center;padding:10px"><a href="#" onclick="terms.style.display='block';return false">Terms & Conditions</a></p>
 <div id="contact" style="display:none;position:fixed;inset:0;background:white;z-index:99;padding:20px;overflow:auto">
 <button onclick="contact.style.display='none'">← Back</button>
@@ -40,6 +41,7 @@ import{getFirestore,collection,addDoc,onSnapshot,deleteDoc,doc,query,orderBy,ser
 const firebaseConfig={apiKey:"AIzaSyBlbpiXqg6dIA5wrm4UgV-KJnbzP85n3BM",authDomain:"markoragh-market.firebaseapp.com",projectId:"markoragh-market",storageBucket:"markoragh-market.firebasestorage.app",messagingSenderId:"725066844554",appId:"1:725066844554:web:b2cf93afcb9132c3f36073"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 let user=null,products=[];
+  onAuthStateChanged(auth,u=>{if(u&&u.email=="dakoboah@gmail.com")onSnapshot(collection(db,"reports"),s=>{reportsBox.innerHTML="<h2>Reports ("+s.size+")</h2>"+s.docs.map(d=>"<p>"+d.data().reason+" | Product: "+d.data().productId+" | By: "+d.data().by+"</p>").join("")})});
 [["📱","Phones"],["👗","Fashion"],["🚗","Cars"],["🏠","Property"],["💻","Electronics"],["🍔","Food"],["🛋️","Furniture"]].forEach(function(c){cats.innerHTML+='<div class="cat"><i>'+c[0]+'</i>'+c[1]+'</div>'});
 onAuthStateChanged(auth,u=>{user=u;userText.textContent=u?("Welcome "+u.email):"Sign up to post free"});
 profileBtn.onclick=()=>user?confirm("Logout?")&&signOut(auth):authDlg.showModal();
