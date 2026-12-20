@@ -34,6 +34,7 @@
 <p><a href="mailto:dakoboah@gmail.com"><button style="padding:14px;width:100%">Email: dakoboah@gmail.com</a></button></p>
 <p><b>Warning:</b> I will never ask you to send MoMo to post a product. If someone does, it's a scam.</p>
 </div>
+  <dialog id="profileDlg"><h3>👤 My Profile</h3><p id="profileInfo"></p><button onclick="profileDlg.close();postDlg.showModal()">✅ Verify Seller / Pay GHS 30</button><br><br><button onclick="profileDlg.close();contact.style.display='block'">📞 Contact Admin</button><br><br><button onclick="alert('Sellers must be verified. Fake products will be removed and accounts banned.')">📜 Terms</button><br><br><button onclick="doLogout()">🚪 Logout</button><br><br><button onclick="profileDlg.close()">Close</button></dialog>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -44,7 +45,7 @@ window.delReport=async(id)=>deleteDoc(doc(db,"reports",id));let user=null,produc
   onAuthStateChanged(auth,u=>{if(u&&u.email=="dakoboah@gmail.com")onSnapshot(collection(db,"reports"),s=>{reportsBox.innerHTML="<h2>Reports ("+s.size+")</h2>"+s.docs.map(d=>"<p>"+d.data().reason+" | Product: "+d.data().productId+" | By: "+(d.data().by||"old")+" <button onclick=delReport('"+d.id+"')>Delete</button>"+"</p>").join("")})});
 [["📱","Phones"],["👗","Fashion"],["🚗","Cars"],["🏠","Property"],["💻","Electronics"],["🍔","Food"],["🛋️","Furniture"]].forEach(function(c){cats.innerHTML+='<div class="cat"><i>'+c[0]+'</i>'+c[1]+'</div>'});
 onAuthStateChanged(auth,u=>{user=u;userText.textContent=u?("Welcome "+u.email):"Sign up to post free"});
-profileBtn.onclick=()=>user?confirm("Logout?")&&signOut(auth):authDlg.showModal();
+window.doLogout=async()=>{profileDlg.close();await signOut(auth)};profileBtn.onclick=async()=>{if(!user)return authDlg.showModal();let v=await getDoc(doc(db,'verifications',user.uid));profileInfo.textContent=user.email+' | Verification: '+(v.exists()?v.data().status:'not verified');profileDlg.showModal()};
 plusBtn.onclick=()=>user?postDlg.showModal():(alert("Sign up first for security"),authDlg.showModal());
 signupBtn.onclick=async()=>{try{await createUserWithEmailAndPassword(auth,email.value,pass.value);authDlg.close();alert("Account created 🎉")}catch(e){alert(e.message)}};
 loginBtn.onclick=async()=>{try{await signInWithEmailAndPassword(auth,email.value,pass.value);authDlg.close();alert("Welcome back 🎉")}catch(e){alert(e.message)}};
