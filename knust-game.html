@@ -121,4 +121,9 @@ function voiceJama(){let u=new SpeechSynthesisUtterance('KNUST! We dey go! We no
 updateTop();
 </script><div style="text-align:center; padding:10px; font-size:13px; color:#888; background:#f5f5f5; margin-top:20px;">
   © 2026 Created by Ohwuraku | KNUST Campus Game
-</div></body></html>
+</div><script>
+const oldAlert = window.alert;
+window.alert = function(msg) {
+  oldAlert(msg + "\n\nMade by Ohwuraku 🎓");
+};
+</script></body></html>
