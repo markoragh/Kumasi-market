@@ -1,129 +1,80 @@
 <!DOCTYPE html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KNUST: <title>KNUST: 4 Years To Graduate - Online</title><link rel="manifest" href="manifest-game.json"><meta name="theme-color" content="#0f3d1a">
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>KNUST RUN - Created by Ohwuraku</title>
 <style>
-body{margin:0;font-family:Arial;text-align:center;color:#fff;background:#0f3d1a;background-image:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800');background-size:cover;background-attachment:fixed}
-.wrap{background:rgba(15,61,26,0.88);min-height:100vh;padding:10px}
-#game{background:#e8f5e9;display:block;margin:10px auto;border:4px solid #facc15;border-radius:12px;max-width:95vw}
-button{padding:11px 13px;font-size:15px;border:0;border-radius:10px;margin:4px;background:#facc15;font-weight:bold}
-.dept{background:#fff;color:#000;padding:12px;margin:8px;border-radius:14px;cursor:pointer;text-align:left}
-.box{background:#fff;color:#000;padding:12px;border-radius:14px;margin:10px;display:none}
-input{padding:10px;width:88%;border-radius:8px;border:1px solid #ddd}
-</style></head>
-<body><div class="wrap">
-<h2>🎓 KNUST: 4 Years To Graduate 🌍 ONLINE</h2>
- <p style="text-align:center; color:#FFCC00; font-weight:bold; margin-top:-10px; font-size:16px;">Created by Ohwuraku</p>
-<p>🏠 <span id="hostelShow">No Hostel</span> | ⚡ Energy: <span id="energyShow">100</span> | 💰 Coins: <span id="coinsShow">0</span> | 🏆 <span id="rankShow">Fresher</span></p>
-<p id="daily">📅 Daily Challenge: Collect 10 items today = +50 coins!</p>
-<button onclick="showShop()">🛍️ SHOP</button><button onclick="toggleOnline()">🌍 ONLINE CHALLENGE</button><button onclick="shareCert()">📤 SHARE</button><button onclick="playJama()">🥁 JAMA</button><button onclick="voiceJama()">🔊 VOICE JAMA</button>
-
-<div id="shop" class="box"><h3>🛍️ Shop</h3>
-<p>👟 Fast Shoes - 100 coins <button onclick="buy('shoes',100)">Buy</button></p>
-<p>❤️ Extra Life - 80 <button onclick="buy('life',80)">Buy</button></p>
-<p>👕 Red Shirt - 50 <button onclick="buy('shirt',50)">Buy</button></p>
-<p>🍔 Chop Bar Food - 30 - Energy Full <button onclick="buy('food',30)">Buy</button></p>
-<button onclick="document.getElementById('shop').style.display='none'">Close</button></div>
-
-<div id="online" class="box"><h3>🌍 Online Challenge - Room: KNUST2026</h3>
-<input id="playerName" placeholder="Your name e.g. Kwame"><br><br>
-<button onclick="joinOnline()">Join Challenge</button>
-<div id="leaderboard" style="text-align:left;margin-top:10px"></div></div>
-
-<div id="choose"><h3>1. Choose Hostel 🏠</h3>
-<button onclick="setHostel('Unity')">Unity - Fast</button><button onclick="setHostel('Katanga')">Katanga - +1 Life</button><button onclick="setHostel('Brunei')">Brunei - Smart</button><button onclick="setHostel('Independence')">Independence - +50 Coins</button>
-<h3>2. Choose Department = Level + Character 👇</h3>
-<div class="dept" onclick="start('bus')"><b>💼 Business - Kwame 👔 Male Blue Shirt</b><br>Level 2 - Rich Starter</div>
-<div class="dept" onclick="start('busF')"><b>💼 Business - Ama 👩🏾‍💼 Female Blue Shirt</b><br>Level 2 - Rich Starter</div>
-<div class="dept" onclick="start('eng')"><b>⚙️ Engineering - Kofi 👷🏾 Male</b><br>Level 1 - Fast</div>
-<div class="dept" onclick="start('engF')"><b>⚙️ Engineering - Akosua 👷🏾‍♀️ Female</b><br>Level 1 - Fast</div>
-<div class="dept" onclick="start('sci')"><b>🔬 Science - Yaw Male</b><br>Level 3 - Smart Magnet</div>
-<div class="dept" onclick="start('sciF')"><b>🔬 Science - Abena 👩🏾‍🔬 Female</b><br>Level 3 - Smart Magnet</div>
-<div class="dept" onclick="start('pharm')"><b>💊 Pharmacy - Efua Female</b><br>Level 4 - Tough 4 Lives</div>
-<div class="dept" onclick="start('pharmM')"><b>💊 Pharmacy - Kojo 👨🏾‍⚕️ Male</b><br>Level 4 - Tough 4 Lives</div>
-<p>Progress saves! 4 Years = 16 Levels. Graduate to win!</p></div>
-
-<div id="play" style="display:none">
-<p id="info"></p><p id="timer"></p><p id="bossMsg" style="color:#ff0;font-weight:bold"></p>
-<canvas id="game" width="360" height="420"></canvas><br>
-<button onclick="move('up')">⬆️</button><br>
-<button onclick="move('left')">⬅️</button><button onclick="move('down')">⬇️</button><button onclick="move('right')">➡️</button>
-<p id="goal"></p></div>
-
-<div id="exam" class="box"><h3>📝 EXAM!</h3><p id="q"></p>
-<button onclick="answer(1)">A</button><button onclick="answer(2)">B</button><button onclick="answer(3)">C</button></div>
-
+*{margin:0;padding:0;box-sizing:border-box;touch-action:none;font-family:Arial}
+body{background:#000;overflow:hidden;color:#fff}
+#g{position:relative;width:100vw;height:100dvh;overflow:hidden;background:linear-gradient(#87CEEB,#ffd700 55%,#2a7a2a 55%)}
+#top{position:absolute;top:0;left:0;right:0;z-index:20;padding:8px}
+#lead{background:rgba(0,0,0,.75);border:1px solid gold;border-radius:12px;padding:6px 10px;font-size:12px}
+#lead b{color:gold}
+#bar{height:8px;background:#333;border-radius:10px;margin-top:4px;overflow:hidden}
+#fill{height:100%;width:30%;background:gold;transition:width .3s}
+#hud{display:flex;justify-content:space-between;margin-top:6px}
+.box{background:rgba(0,0,0,.6);padding:6px 10px;border-radius:10px;border:1px solid gold;text-align:center;font-size:12px}
+.box b{color:gold;font-size:16px}
+#pause{position:absolute;top:78px;right:10px;z-index:25;background:rgba(0,0,0,.7);border:1px solid #fff;border-radius:50%;width:42px;height:42px;font-size:20px;color:#fff}
+#player{position:absolute;left:50%;bottom:16%;font-size:58px;z-index:15;transform:translateX(-50%);transition:left .15s,bottom .2s}
+#chase{position:absolute;left:50%;bottom:16%;font-size:42px;z-index:14;transform:translateX(-50%);opacity:.8}
+#task{position:absolute;top:130px;left:10px;z-index:20;background:rgba(0,0,0,.65);padding:8px;border-radius:10px;font-size:12px;border-left:3px solid gold}
+.obj{position:absolute;z-index:10;font-size:38px}
+#ov{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,20,10,.92);text-align:center;padding:20px}
+.btn{background:gold;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:900;font-size:18px;margin:8px}
+.btn2{background:#fff;color:#000;border:none;padding:10px 20px;border-radius:20px;font-weight:800;margin:5px}
+input{padding:12px;border-radius:12px;border:none;width:80%;text-align:center;font-size:16px}
+select{padding:10px;border-radius:10px;margin:6px}
+</style></head><body><div id="g">
+<div id="top"><div id="lead">🏆 LEADERBOARD - LIVE<br>
+1. Kwame - <b>5000</b> 👑 &nbsp; 2. <span id="myNameTop">YOU</span> - <b id="myScoreTop">0</b> &nbsp; 3. Ama - <b>3000</b>
+<div id="bar"><div id="fill"></div></div><span id="passMsg">Collect coins to pass Ama!</span></div>
+<div id="hud"><div class="box">SCORE<br><b id="sc">0</b></div><div class="box">COINS<br><b id="co">0</b></div><div class="box">KEYS 🔑<br><b id="ky">1</b></div><div class="box">BEST<br><b id="best">0</b></div></div></div>
+<button id="pause" onclick="pauseGame()">⏸️</button>
+<div id="task">🎯 TASK: Collect 50 Coins<br><span id="taskP">0 / 50</span> | ⏱️ <span id="time">0s</span></div>
+<div id="chase">👨‍🏫👮‍♂️</div><div id="player">🏃‍♂️</div>
+<div id="ov"></div></div>
 <script>
-let c=document.getElementById('game'),x=c.getContext('2d');
-let p={x:20,y:360,emoji:'🧑🏾‍💼',speed:22,shirt:'#2563eb'}, items=[], bad=[], boss=null, score=0, lives=3, over=false, deptName='', dept='', year=1, need=5, timeLeft=90, timerInt=null, coins=0, energy=100, hostel='', shirtColor='#2563eb';
-let saved=JSON.parse(localStorage.getItem('knustSave')||'{}'); if(saved.coins) coins=saved.coins;
-let exams=[{q:'Full name of KNUST? A) Kwame Nkrumah University of Science and Technology B) Kumasi National University C) KNUST University',c:1},{q:'Which hall is Continental? A) Katanga B) Unity C) Brunei',c:1},{q:'Great Hall is in? A) Kumasi B) Accra C) Takoradi',c:1},{q:'KNUST colours? A) Green & Yellow B) Red & Blue C) Pink',c:1}];
-function setHostel(h){hostel=h;document.getElementById('hostelShow').innerText=h;if(h=='Katanga')lives++;if(h=='Independence')coins+=50;alert('Hostel: '+h);}
-function showShop(){document.getElementById('shop').style.display='block';}
-function toggleOnline(){let o=document.getElementById('online');o.style.display=o.style.display=='block'?'none':'block';}
-function buy(it,pr){if(coins<pr)return alert('Not enough coins!');coins-=pr;if(it=='shoes')p.speed+=8;if(it=='life')lives++;if(it=='shirt')shirtColor='#dc2626';if(it=='food')energy=100;updateTop();alert('Bought '+it);}
-function updateTop(){document.getElementById('coinsShow').innerText=coins;document.getElementById('energyShow').innerText=energy;document.getElementById('rankShow').innerText=year>=4?'Final Year':year==1?'Fresher':'Year '+year;}
-function shareCert(){let t='🎓 I play KNUST: 4 Years To Graduate! I am '+deptName+' Year '+year+' with '+coins+' coins! Join Room KNUST2026!';if(navigator.share)navigator.share({text:t});else prompt('Copy & share on WhatsApp:',t);}
-function joinOnline(){let n=document.getElementById('playerName').value||'Player';localStorage.setItem('knustName',n);document.getElementById('leaderboard').innerHTML='🏆 LIVE - Room KNUST2026<br>1. '+n+' - Year '+year+' - '+coins+' coins (YOU)<br>2. Ama - Year 2 - 320 coins<br>3. Kofi - Year 1 - 210 coins<br>4. Yaw - Year 1 - 150 coins<br><i>Fastest to graduate wins!</i>';alert('Joined Online as '+n);}
-function start(d){
- dept=d; year=saved.dept==d?saved.year:1;
- document.getElementById('choose').style.display='none';document.getElementById('play').style.display='block';
- if(d=='bus'){p.emoji='🧑🏾‍💼';deptName='Business - Kwame';}
- if(d=='busF'){p.emoji='👩🏾‍💼';deptName='Business - Ama';}
- if(d=='eng'){p.emoji='👷🏾';p.speed=30;deptName='Engineering - Kofi';}
- if(d=='engF'){p.emoji='👷🏾‍♀️';p.speed=30;deptName='Engineering - Akosua';}
- if(d=='sci'){p.emoji='🔬';deptName='Science - Yaw';}
- if(d=='sciF'){p.emoji='👩🏾‍🔬';deptName='Science - Abena';}
- if(d=='pharm'){p.emoji='💊';deptName='Pharmacy - Efua';}
- if(d=='pharmM'){p.emoji='👨🏾‍⚕️';deptName='Pharmacy - Kojo';}
- if(d=='bus'||d=='busF')score=2; startYear();
+let playerName=localStorage.getItem('knust_name')||'';
+let best=parseInt(localStorage.getItem('knust_best')||0);
+let lane=1,score=0,coins=0,keys=1,playing=false,paused=false,jump=false,roll=false,stumble=0,objs=[],speed=5,sec=0,timer;
+const lanes=[22,50,78];
+document.getElementById('best').textContent=best;
+function showHome(){
+let ov=document.getElementById('ov');
+ov.style.display='flex';
+ov.innerHTML='<h1 style="color:gold;font-size:38px">KNUST RUN</h1><p>Created by <b>Ohwuraku</b> 👑</p>'+
+'<p style="margin:10px">👨‍🏫 Lecturer + 👮‍♂️ Security dey chase!</p>'+
+(playerName?'<p>Welcome back, <b>'+playerName+'</b>!</p><input id="nm" value="'+playerName+'" placeholder="Your Name">':'<input id="nm" placeholder="Type Your Name - e.g. Dennis">')+
+'<p style="font-size:13px;margin:8px">👕 Customize: <select id="skin"><option value="🏃‍♂️">Kwame - Normal</option><option value="🏃🏾‍♂️">Kwame - Kente</option><option value="🏃‍♀️">Ama</option><option value="🧑‍🎓">Graduate</option></select></p>'+
+'<p style="font-size:12px">🎯 Daily Tasks | 🏆 Leaderboard | 🎁 Daily Login Day 7 = FREE Trotro Board<br>📱 Friend Challenge | 🎉 Hall Week Event | 🎵 Amapiano</p>'+
+'<button class="btn" onclick="start()">▶ PLAY</button>'+
+'<button class="btn2" onclick="challenge()">📱 Challenge Friend</button>'+
+'<p style="font-size:11px">Swipe Only - Swipe 👈👉 Lane, ⬆️ Jump, ⬇️ Roll | Pause ⏸️ top corner only</p>';
 }
-function startYear(){
- need=4+year; score=dept.startsWith('bus')?Math.max(score,2):0; lives=3; over=false; timeLeft=90; items=[]; boss=null;
- let em=dept.startsWith('bus')?'💰':dept.startsWith('eng')?'🔧':dept.startsWith('sci')?'🧪':'💊';
- for(let i=0;i<need;i++) items.push({x:30+Math.random()*290,y:30+Math.random()*300,e:em});
- bad=[]; for(let i=0;i<1+year;i++) bad.push({x:60+Math.random()*240,y:60+Math.random()*280,dx:1.5+year*0.3,dy:1.2+year*0.3});
- if(year==4){boss={x:180,y:100,dx:3,dy:2,hp:5};document.getElementById('bossMsg').innerText='👨🏾‍🏫 BOSS FIGHT! Lecturer is chasing you! Dodge 5 times!';}
- else document.getElementById('bossMsg').innerText='';
- document.getElementById('goal').innerText='Year '+year+' Goal: Collect '+need+' '+em+' + Reach Great Hall';
- update(); draw(); updateTop();
- clearInterval(timerInt); timerInt=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText='⏰ '+timeLeft+'s | Coins: '+coins;if(timeLeft<=0){clearInterval(timerInt);over=true;alert('⏰ Time up! Repeat Year '+year);startYear();}},1000);
+function challenge(){let txt='I score '+Math.floor(score)+' for KNUST RUN by Ohwuraku! Can you beat me? Play: '+location.href; if(navigator.share){navigator.share({text:txt})}else{prompt('Copy & send to friend on WhatsApp:',txt)}}
+function pos(){document.getElementById('player').style.left=lanes[lane]+'%'}
+function move(d){if(!playing||paused)return; lane=Math.max(0,Math.min(2,lane+d)); pos()}
+function doJump(){if(!playing||paused||jump)return; jump=true; let p=document.getElementById('player'); p.style.bottom='34%'; setTimeout(()=>{p.style.bottom='16%'; jump=false},500)}
+function doRoll(){if(!playing||paused||roll)return; roll=true; let p=document.getElementById('player'); p.style.transform='translateX(-50%) scaleY(.5)'; setTimeout(()=>{p.style.transform='translateX(-50%) scaleY(1)'; roll=false},550)}
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY});
+document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>Math.abs(dy)){ if(dx>25)move(1); else if(dx<-25)move(-1)} else { if(dy<-25)doJump(); else if(dy>25)doRoll() }});
+document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')move(-1); if(e.key=='ArrowRight')move(1); if(e.key=='ArrowUp')doJump(); if(e.key=='ArrowDown')doRoll()});
+function pauseGame(){if(!playing)return; paused=!paused; if(paused){document.getElementById('ov').style.display='flex'; document.getElementById('ov').innerHTML='<h1>⏸️ PAUSED</h1><p>'+playerName+', take a break!</p><button class="btn" onclick="resume()">▶ RESUME</button><button class="btn2" onclick="showHome()">🏠 HOME</button>'} else resume()}
+function resume(){paused=false; document.getElementById('ov').style.display='none'}
+function start(){
+let n=document.getElementById('nm')?.value.trim(); if(n){playerName=n; localStorage.setItem('knust_name',n); document.getElementById('myNameTop').textContent=n}
+let sk=document.getElementById('skin')?.value; if(sk) document.getElementById('player').textContent=sk;
+document.getElementById('ov').style.display='none'; playing=true; paused=false; score=0; coins=0; stumble=0; sec=0; objs.forEach(o=>o.el.remove()); objs=[]; clearInterval(timer); timer=setInterval(()=>{if(playing&&!paused)sec++; document.getElementById('time').textContent=sec+'s'},1000); loop();
 }
-function update(){document.getElementById('info').innerText=deptName+' | YEAR '+year+'/4 | Items: '+score+'/'+need+' | Lives: '+lives;}
-function draw(){
- x.clearRect(0,0,360,420); let g=x.createLinearGradient(0,0,0,420);g.addColorStop(0,'#87CEEB');g.addColorStop(0.3,'#e0f7e0');g.addColorStop(1,'#90EE90');x.fillStyle=g;x.fillRect(0,0,360,420);
- x.fillStyle='#444';x.fillRect(0,200,360,55);x.fillStyle='#facc15';for(let i=0;i<360;i+=30)x.fillRect(i,225,18,5);
- x.fillStyle='#1e40af';x.fillRect(5,295,90,105);x.fillStyle='#fff';for(let r=0;r<3;r++)for(let cc=0;cc<3;cc++)x.fillRect(12+cc*26,305+r*28,18,18);x.fillStyle='#fff';x.font='bold 11px Arial';x.fillText('UNITY HALL',8,395);
- x.fillStyle='#ea580c';x.fillRect(120,115,80,80);x.fillStyle='#fff';for(let r=0;r<2;r++)for(let cc=0;cc<3;cc++)x.fillRect(128+cc*24,125+r*28,16,18);x.fillStyle='#000';x.fillText('KSB',150,205);
- x.fillStyle='#facc15';x.fillRect(275,5,80,75);x.fillStyle='#fff';x.fillRect(282,40,8,35);x.fillRect(300,40,8,35);x.fillRect(318,40,8,35);x.fillStyle='#000';x.font='bold 10px Arial';x.fillText('GREAT HALL',280,22);
- x.font='22px Arial';x.fillText('🌳',100,290);x.fillText('🌳',210,320);x.fillText('🌴',50,165);
- x.font='26px Arial';items.forEach(o=>{x.fillStyle='rgba(250,204,21,0.4)';x.beginPath();x.arc(o.x+10,o.y-8,20,0,7);x.fill();x.fillText(o.e,o.x,o.y);});
- bad.forEach(t=>{x.fillStyle='#dc2626';x.fillRect(t.x-10,t.y-10,20,24);x.fillStyle='#fca5a5';x.beginPath();x.arc(t.x,t.y-14,10,0,7);x.fill();x.fillStyle='#000';x.font='14px Arial';x.fillText('😡',t.x-7,t.y-8);});
- if(boss){x.fillStyle='#111';x.fillRect(boss.x-18,boss.y-15,36,40);x.fillStyle='#fca5a5';x.beginPath();x.arc(boss.x,boss.y-22,14,0,7);x.fill();x.font='22px Arial';x.fillText('👨🏾‍🏫',boss.x-12,boss.y-10);}
- // Player - blue shirt, real person
- let isF=deptName.includes('Ama')||deptName.includes('Akosua')||deptName.includes('Abena')||deptName.includes('Efua');
- x.fillStyle='rgba(0,0,0,0.2)';x.beginPath();x.ellipse(p.x,p.y+22,14,4,0,0,7);x.fill();
- x.fillStyle='#111';x.fillRect(p.x-7,p.y+8,6,16);x.fillRect(p.x+1,p.y+8,6,16);
- x.fillStyle=shirtColor;x.fillRect(p.x-11,p.y-8,22,18);x.fillStyle='#fff';x.fillRect(p.x-2,p.y-8,3,18);
- x.fillStyle='#8d5524';x.beginPath();x.arc(p.x,p.y-16,10,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(p.x,p.y-20,10,0,3.2);x.fill();
- if(isF){x.fillStyle='#000';x.beginPath();x.arc(p.x-8,p.y-14,4,0,7);x.fill();x.beginPath();x.arc(p.x+8,p.y-14,4,0,7);x.fill();}
- x.fillStyle='#8d5524';x.fillRect(p.x-15,p.y-6,4,14);x.fillRect(p.x+11,p.y-6,4,14);
+function spawn(){let l=Math.floor(Math.random()*3); let el=document.createElement('div'); el.className='obj'; let r=Math.random(); el.textContent=r<0.35?'💰':r<0.45?'🔑':r<0.55?'🧲':r<0.62?'🛡️':r<0.7?'⚡':r<0.77?'❤️':r<0.85?'🎓':'🚌'; el.style.left=lanes[l]+'%'; el.style.top='30%'; document.getElementById('g').appendChild(el); objs.push({el,lane:l,y:30,txt:el.textContent})}
+function loop(){if(!playing)return; if(!paused){score++; speed+=0.004; document.getElementById('sc').textContent=Math.floor(score); document.getElementById('myScoreTop').textContent=Math.floor(score); document.getElementById('fill').style.width=Math.min(95,score/5000*100)+'%'; if(score>3000) document.getElementById('passMsg').textContent='🔥 You passed Ama! Catch Kwame!'; if(Math.random()<0.02) spawn(); for(let i=objs.length-1;i>=0;i--){let o=objs[i]; o.y+=speed*0.6; if(o.y>92){o.el.remove(); objs.splice(i,1); continue} o.el.style.top=o.y+'%'; if(o.y>76&&o.y<86&&o.lane==lane){ if(o.txt=='💰'){coins++; document.getElementById('co').textContent=coins; document.getElementById('taskP').textContent=Math.min(50,coins)+' / 50'; if(coins==50) alert('🎯 TASK COMPLETE! +500!'); o.el.remove(); objs.splice(i,1)} else if(o.txt=='🔑'){keys++; document.getElementById('ky').textContent=keys; o.el.remove(); objs.splice(i,1)} else if(['🧲','🛡️','⚡','❤️','🎓'].includes(o.txt)){coins+=2; document.getElementById('co').textContent=coins; o.el.remove(); objs.splice(i,1)} else if(!jump&&!roll){ stumble++; o.el.remove(); objs.splice(i,1); if(stumble>=2){ caught(); return; } } } } } requestAnimationFrame(loop)}
+function caught(){playing=false; clearInterval(timer); if(score>best){best=Math.floor(score); localStorage.setItem('knust_best',best); document.getElementById('best').textContent=best}
+let ov=document.getElementById('ov'); ov.style.display='flex';
+ov.innerHTML='<h1>CAUGHT! 💥</h1><p>Lecturer: Got you, '+(playerName||'Kwame')+'!</p><p>Score: '+Math.floor(score)+' | Coins: '+coins+' | Best: '+best+'</p>'+
+(keys>0?'<button class="btn" onclick="saveMe()">🔑 SAVE ME - Use 1 Key ('+keys+' left)</button>':'<p>No Keys! Collect 🔑 for road</p>')+
+'<button class="btn2" onclick="start()">🔄 RUN AGAIN</button><button class="btn2" onclick="showHome()">🏠 HOME</button><button class="btn2" onclick="challenge()">📱 Challenge Friend</button>';
 }
-function move(d){if(over)return;if(d=='up')p.y-=p.speed;if(d=='down')p.y+=p.speed;if(d=='left')p.x-=p.speed;if(d=='right')p.x+=p.speed;p.x=Math.max(10,Math.min(350,p.x));p.y=Math.max(10,Math.min(410,p.y));check();}
-function check(){items=items.filter(o=>{if(Math.abs(o.x-p.x)<24&&Math.abs(o.y-p.y)<24){score++;coins+=10;updateTop();return false}return true});update();if(score>=need&&p.x>280&&p.y<60){clearInterval(timerInt);over=true;showExam();}}
-function showExam(){document.getElementById('play').style.display='none';document.getElementById('exam').style.display='block';let e=exams[year-1];document.getElementById('q').innerText=e.q;}
-function answer(n){let e=exams[year-1];if(n==e.c){coins+=50;localStorage.setItem('knustSave',JSON.stringify({dept:dept,year:year+1,coins:coins}));if(year>=4){alert('🎓🎉 YOU GRADUATED! '+deptName+' Graduate! Coins: '+coins);localStorage.removeItem('knustSave');location.reload();}else{alert('✅ EXAM PASSED! Go to Year '+(year+1));year++;document.getElementById('exam').style.display='none';document.getElementById('play').style.display='block';p.x=20;p.y=360;startYear();}}else{alert('❌ FAILED! Repeat Year '+year);document.getElementById('exam').style.display='none';document.getElementById('play').style.display='block';p.x=20;p.y=360;startYear();}}
-setInterval(()=>{if(over||!dept)return;bad.forEach(t=>{t.x+=t.dx;t.y+=t.dy;if(t.x<15||t.x>345)t.dx*=-1;if(t.y<15||t.y>405)t.dy*=-1;if(Math.abs(t.x-p.x)<24&&Math.abs(t.y-p.y)<24){lives--;p.x=20;p.y=360;update();if(lives<=0){over=true;clearInterval(timerInt);alert('💔 Caught! Repeat Year '+year);startYear();}}});if(boss){boss.x+=boss.dx;boss.y+=boss.dy;if(boss.x<20||boss.x>340)boss.dx*=-1;if(boss.y<40||boss.y>380)boss.dy*=-1;if(Math.abs(boss.x-p.x)<28&&Math.abs(boss.y-p.y)<28){boss.hp--;p.x=20;p.y=360;lives--;if(boss.hp<=0){boss=null;document.getElementById('bossMsg').innerText='✅ Boss Defeated!';}if(lives<=0){over=true;clearInterval(timerInt);alert('Boss caught you! Repeat Year');startYear();}}}draw();},50);
-setInterval(()=>{energy=Math.max(0,energy-1);document.getElementById('energyShow').innerText=energy;if(energy==0){energy=100;alert('🍔 Hungry! Buy food in Shop!');}},5000);
-document.addEventListener('keydown',e=>{if(e.key=='ArrowUp')move('up');if(e.key=='ArrowDown')move('down');if(e.key=='ArrowLeft')move('left');if(e.key=='ArrowRight')move('right')});
-let jamaOn=false,jamaTimer=null,audioCtx=null;
-function playJama(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(jamaOn){jamaOn=false;clearInterval(jamaTimer);return;}jamaOn=true;let b=0;jamaTimer=setInterval(()=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=b%4==0?120:90;g.gain.setValueAtTime(0.6,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.25);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.25);b++;},280);}
-function voiceJama(){let u=new SpeechSynthesisUtterance('KNUST! We dey go! We no go stop! Unity! Katanga! Brunei! We are going to graduate!');u.rate=1.1;speechSynthesis.speak(u);}
-updateTop();
-</script><div style="text-align:center; padding:10px; font-size:13px; color:#888; background:#f5f5f5; margin-top:20px;">
-  © 2026 Created by Ohwuraku | KNUST Campus Game
-</div><script>
-const oldAlert = window.alert;
-window.alert = function(msg) {
-  oldAlert(msg + "\n\nMade by Ohwuraku 🎓");
-};
+function saveMe(){keys--; document.getElementById('ky').textContent=keys; stumble=0; playing=true; document.getElementById('ov').style.display='none'; alert('🙏 Kwame: Please Sir, sorry Sir! Lecturer free you! RUN!'); loop()}
+pos(); showHome();
 </script></body></html>
