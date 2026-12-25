@@ -1,105 +1,83 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>KNUST RUN - Subway Style - By Ohwuraku</title>
+<title>KNUST RUN - FIXED - By Ohwuraku</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;touch-action:none;font-family:Arial}
 body{background:#000;overflow:hidden;color:#fff}
 #g{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#87CEEB}
-/* FIX: BG = FULL SCREEN - No seam, No blocking layer */
 #bgImg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0}
-/* FIX: Tracks sit ON TOP of BG - No gap */
-#tracks{position:absolute;left:50%;top:30%;width:130vw;height:70vh;transform:translateX(-50%);background:rgba(58,58,58,.95);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);z-index:2}
-.track{position:absolute;top:0;bottom:0;width:30%;background:#4a4a4a;border-left:3px solid #FFD700;border-right:3px solid #FFD700}
-.track:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:repeating-linear-gradient(#fff 0 20px,#333 20px 40px);transform:translateX(-50%)}
-/* SUBWAY TOP - CLEAN - Only Score + Coins + Pause - No block touch */
-#top{position:absolute;top:0;left:0;right:0;z-index:50;padding:8px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-#scoreBox{background:rgba(0,0,0,.6);padding:6px 12px;border-radius:20px;font-size:16px;font-weight:900}
-#scoreBox b{color:gold;font-size:22px}
-#coinBox{background:rgba(0,0,0,.6);padding:6px 12px;border-radius:20px;font-size:16px;font-weight:900}
-#coinBox b{color:gold;font-size:22px}
-#pauseBtn{background:rgba(0,0,0,.6);color:#fff;border:2px solid #fff;border-radius:50%;width:44px;height:44px;font-size:20px;pointer-events:auto}
-#mission{position:absolute;top:56px;left:8px;z-index:45;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:20px;font-size:11px;pointer-events:none}
-#jet{position:absolute;top:0;left:0;right:0;text-align:center;font-size:14px;background:gold;color:#000;font-weight:900;padding:6px;display:none;z-index:45}
-#player{position:absolute;left:50%;bottom:2%;z-index:30;transform:translateX(-50%);transition:left .14s;filter:drop-shadow(0 8px 6px rgba(0,0,0,.7));text-align:center}
-#player img{width:190px;height:290px;object-fit:contain;display:block}
-#hatLayer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:52px;z-index:31}
-#chase{position:absolute;left:50%;bottom:3%;font-size:52px;z-index:25;transform:translateX(-50%)}
-.obj{position:absolute;z-index:20;transform:translateX(-50%);line-height:1;text-align:center}
+#tracks{position:absolute;left:50%;top:30%;width:130vw;height:70vh;transform:translateX(-50%);background:rgba(40,40,40,.95);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);z-index:2}
+#top{position:absolute;top:0;left:0;right:0;z-index:50;padding:8px;display:flex;justify-content:space-between;pointer-events:none}
+#scoreBox,#coinBox{background:rgba(0,0,0,.7);padding:6px 12px;border-radius:20px;font-weight:900}
+#scoreBox b,#coinBox b{color:gold;font-size:22px}
+#pauseBtn{background:rgba(0,0,0,.7);color:#fff;border:2px solid #fff;border-radius:50%;width:44px;height:44px;font-size:20px;pointer-events:auto}
+#mission{position:absolute;top:56px;left:8px;z-index:45;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:20px;font-size:11px}
+#player{position:absolute;left:50%;bottom:5%;z-index:30;transform:translateX(-50%);transition:left .14s;text-align:center}
+#player img{width:170px;height:260px;object-fit:contain;display:block}
+#chase{position:absolute;left:50%;bottom:5%;font-size:52px;z-index:25;transform:translateX(-50%)}
+.obj{position:absolute;z-index:20;transform:translateX(-50%);text-align:center}
 .trotro{position:absolute;z-index:18;transform:translateX(-50%);text-align:center;border-radius:10px;border:3px solid #222;background:#FFD700}
-#powerBar{position:absolute;bottom:12px;left:8px;z-index:45;display:flex;gap:6px}
+#powerBar{position:absolute;bottom:10px;left:8px;z-index:45;display:flex;gap:6px}
 .pbtn{background:rgba(0,0,0,.7);border:2px solid gold;color:#fff;padding:8px 10px;border-radius:20px;font-size:12px;font-weight:800}
-#ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.65);text-align:center;padding:20px;overflow-y:auto}
+#ov{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.7);text-align:center;padding:20px}
 .btn{background:gold;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:900;font-size:18px;margin:8px}
 .btn2{background:#fff;color:#000;border:none;padding:10px 18px;border-radius:20px;font-weight:800;margin:5px}
-.shopCard{background:rgba(255,255,255,.95);color:#000;border-radius:14px;padding:10px;margin:8px;width:88%;text-align:center}
+.shopCard{background:#fff;color:#000;border-radius:14px;padding:10px;margin:8px;width:88%;text-align:center}
 .shopCard img{width:80px;height:120px;object-fit:contain}
-input{padding:12px;border-radius:12px;border:none;width:82%;text-align:center;font-size:16px}
+input{padding:12px;border-radius:12px;border:none;width:82%;text-align:center}
 </style></head><body><div id="g">
 <img id="bgImg" src="bg1.jpg">
-<div id="tracks"><div class="track" style="left:2%"></div><div class="track" style="left:35%"></div><div class="track" style="left:68%"></div></div>
-<div id="jet">🚀 JETPACK! Flying - Collect Coins!</div>
+<div id="tracks"></div>
 <div id="top"><div id="scoreBox">SCORE<br><b id="sc">0</b></div><div id="coinBox">🪙 <b id="co">0</b></div><button id="pauseBtn" onclick="pauseGame()">⏸️</button></div>
-<div id="mission">🎯 <span id="taskP">0/50</span> Coins &nbsp;|&nbsp; <span id="dist">0m</span> &nbsp;|&nbsp; <span id="area">Great Hall</span></div>
-<div id="chase">👨‍🏫👮‍♂️</div><div id="player"><div id="hatLayer"></div><img src="kwame.png" id="kwameImg" onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<div style=\'font-size:120px\'>🏃🏿‍♂️</div>')"></div>
-<div id="powerBar"><button class="pbtn" onclick="useBoard()">🛹 Board (<span id="bd">0</span>)</button><button class="pbtn" onclick="useMagnet()">🧲 Magnet</button><button class="pbtn" onclick="useJet()">🚀 Jetpack</button></div>
-<div id="ov"></div><div style="display:none"><span id="best">0</span><span id="ky">1</span><span id="bank">0</span><span id="myScoreTop">0</span><span id="myNameTop">YOU</span><span id="passMsg"></span><span id="fill"></span><span id="time">0s</span></div></div>
-<audio id="music" loop preload="auto" src="amapiano1.mp3"></audio>
-<audio id="jumpSnd" preload="auto" src="jump.mp3"></audio>
-<audio id="rollSnd" preload="auto" src="roll.mp3"></audio>
-<audio id="coinSnd" preload="auto" src="coin.mp3"></audio>
-<audio id="hornSnd" preload="auto" src="horn.mp3"></audio>
-<audio id="winSnd" preload="auto" src="win.mp3"></audio>
-<audio id="jetSnd" preload="auto" src="jetpack.mp3"></audio>
+<div id="mission">🎯 <span id="taskP">0/50</span> Coins | <span id="dist">0m</span> | <span id="area">Great Hall</span> | <span id="debug" style="color:lime">RUNNING...</span></div>
+<div id="chase">👨‍🏫👮‍♂️</div><div id="player"><img src="kwame.png" id="kwameImg" onerror="this.outerHTML='<div style=\'font-size:110px\'>🏃🏿‍♂️</div>'"></div>
+<div id="powerBar"><button class="pbtn" onclick="useBoard()">🛹 Board</button><button class="pbtn" onclick="useMagnet()">🧲 Magnet</button><button class="pbtn" onclick="useJet()">🚀 Jetpack</button></div>
+<div id="ov"></div></div>
+<audio id="music" loop src="amapiano1.mp3"></audio><audio id="jumpSnd" src="jump.mp3"></audio><audio id="coinSnd" src="coin.mp3"></audio><audio id="hornSnd" src="horn.mp3"></audio><audio id="winSnd" src="win.mp3"></audio><audio id="jetSnd" src="jetpack.mp3"></audio>
 <script>
-let playerName=localStorage.getItem('knust_name')||'';
-let best=parseInt(localStorage.getItem('knust_best')||0);
-let bank=parseInt(localStorage.getItem('knust_bank')||0);
+let playerName=localStorage.getItem('knust_name')||'You';
+let best=+localStorage.getItem('knust_best')||0;
+let bank=+localStorage.getItem('knust_bank')||0;
 let unlocked=JSON.parse(localStorage.getItem('knust_unlocked')||'["kwame.png"]');
 let unlockedHats=JSON.parse(localStorage.getItem('knust_hats')||'[""]');
 let curOutfit=localStorage.getItem('knust_outfit')||'kwame.png';
 let curHat=localStorage.getItem('knust_hat')||'';
-let lane=1,score=0,coins=0,keys=1,playing=false,paused=false,jump=false,roll=false,stumble=0,objs=[],trotros=[],speed=1.2,sec=0,dist=0,timer,hasBoard=false,jetpack=false,shield=false,magnet=false,musicOn=true;
-let outfits=[{id:'kwame.png',name:'Kwame Kente',price:0,desc:'Starter FREE'},{id:'knust-shirt.png',name:'KNUST T-Shirt',price:100,desc:'Red KNUST Shirt'},{id:'ama.png',name:'Ama Pink',price:200,desc:'Pink Dress'},{id:'graduate.png',name:'Graduate Gown',price:300,desc:'Boss Outfit'}];
-let hats=[{id:'',name:'No Hat',price:0},{id:'🧢',name:'Cap',price:50},{id:'🎓',name:'Grad Cap',price:100},{id:'👑',name:'Kente Crown',price:200}];
-function saveShop(){localStorage.setItem('knust_bank',bank);localStorage.setItem('knust_unlocked',JSON.stringify(unlocked));localStorage.setItem('knust_hats',JSON.stringify(unlockedHats));localStorage.setItem('knust_outfit',curOutfit);localStorage.setItem('knust_hat',curHat)}
-function applyOutfit(){let img=document.getElementById('kwameImg');if(img){img.style.display='block';img.src=curOutfit}let h=document.getElementById('hatLayer');if(h)h.textContent=curHat}
+let lane=1,score=0,coins=0,keys=1,playing=true,paused=false,jump=false,roll=false,stumble=0,objs=[],trotros=[],speed=1.2,dist=0,hasBoard=false,jetpack=false,magnet=false,musicOn=true;
+let outfits=[{id:'kwame.png',name:'Kwame Kente',price:0},{id:'knust-shirt.png',name:'KNUST T-Shirt',price:100},{id:'ama.png',name:'Ama Pink',price:200},{id:'graduate.png',name:'Graduate',price:300}];
+let hats=[{id:'',name:'No Hat',price:0},{id:'🧢',name:'Cap',price:50},{id:'🎓',name:'Grad Cap',price:100},{id:'👑',name:'Crown',price:200}];
+function saveShop(){localStorage.setItem('knust_bank',bank);localStorage.setItem('knust_unlocked',JSON.stringify(unlocked));localStorage.setItem('knust_outfit',curOutfit);localStorage.setItem('knust_hat',curHat)}
 function s(id){try{let a=document.getElementById(id);a.currentTime=0;a.play().catch(()=>{})}catch(e){}}
-function playMusic(){if(!musicOn)return;let m=document.getElementById('music');m.volume=0.4;m.play().catch(()=>{})}
-function stopMusic(){document.getElementById('music').pause()}
-function switchBeat(){let m=document.getElementById('music');let n=dist<1000?'amapiano1.mp3':dist<3000?'amapiano2.mp3':'amapiano3.mp3';if(!m.src.includes(n)){m.src=n;if(musicOn)m.play().catch(()=>{})}}
-function laneX(l,y){let f=(y-32)/68;if(f<0)f=0;if(f>1)f=1;let left=35-60*f;let right=65+60*f;let w=right-left;return left+w*(l==0?0.22:l==1?0.5:0.78)}
+function laneX(l,y){let f=(y-30)/70;if(f<0)f=0;if(f>1)f=1;return (35-60*f)+(130*f)*(l==0?0.22:l==1?0.5:0.78)}
 function pos(){document.getElementById('player').style.left=laneX(lane,94)+'%';document.getElementById('chase').style.left=(laneX(lane,94)-6)+'%'}
-function setBG(){let img=document.getElementById('bgImg');let area=document.getElementById('area');if(dist<1000){img.src='bg1.jpg';area.textContent='Great Hall'}else if(dist<2000){img.src='bg2.jpg';area.textContent='Trotro Road'}else if(dist<3000){img.src='bg3.jpg';area.textContent='Kejetia'}else{img.src='bg4.jpg';area.textContent='Hall Week Night 🎉'}}
-function showHome(){let ov=document.getElementById('ov');ov.style.display='flex';ov.innerHTML='<h1 style="color:gold;font-size:42px;text-shadow:0 0 20px #000">KNUST RUN</h1><p>Created by <b>Ohwuraku</b> 👑</p><p>🏫 KNUST + 🚌 Trotro - Subway Style!</p><p style="background:gold;color:#000;padding:6px 12px;border-radius:20px;font-weight:900">🏦 BANK: '+bank+' 🪙 | BEST: '+best+'</p>'+(playerName?'<p>Welcome back, <b>'+playerName+'</b>!</p><input id="nm" value="'+playerName+'">':'<input id="nm" placeholder="Type Your Name">')+'<button class="btn" onclick="start()">▶ PLAY</button><button class="btn" style="background:#ff6b9d" onclick="openShop()">👕 SHOP / CUSTOMIZE</button><button class="btn2" onclick="toggleMusic()">🎵 Music: '+(musicOn?'ON':'OFF')+'</button><button class="btn2" onclick="challenge()">📱 Challenge Friend</button><p style="font-size:11px">Swipe: 👈👉 Lane, ⬆️ Jump, ⬇️ Roll - Like Subway!</p>';setBG();stopMusic();applyOutfit()}
-function openShop(){let ov=document.getElementById('ov');ov.style.display='flex';let html='<h1 style="color:gold">👕 SHOP</h1><p style="background:gold;color:#000;padding:6px 12px;border-radius:20px;font-weight:900">🏦 BANK: '+bank+' 🪙</p>';outfits.forEach(o=>{let has=unlocked.includes(o.id);let wearing=curOutfit==o.id;let btn=has?(wearing?'<b style="color:green">✅ WEARING</b>':'<button class="btn2" onclick="wearOutfit(\''+o.id+'\')">👕 WEAR</button>'):(bank>=o.price?'<button class="btn" onclick="buyOutfit(\''+o.id+'\')">🪙 BUY - '+o.price+'</button>':'<button class="btn2" disabled>🔒 Need '+o.price+' 🪙</button>');html+='<div class="shopCard"><img src="'+o.id+'" onerror="this.src=\'kwame.png\'"><br><b>'+o.name+'</b><br><small>'+o.desc+'</small><br>'+btn+'</div>'});html+='<h2 style="color:gold">🧢 HATS</h2>';hats.forEach(h=>{let has=unlockedHats.includes(h.id);let wearing=curHat==h.id;let btn=has?(wearing?'<b style="color:green">✅ WEARING</b>':'<button class="btn2" onclick="wearHat(\''+h.id+'\')">🧢 WEAR</button>'):(bank>=h.price?'<button class="btn" onclick="buyHat(\''+h.id+'\')">🪙 BUY - '+h.price+'</button>':'<button class="btn2" disabled>🔒 Need '+h.price+' 🪙</button>');html+='<div class="shopCard"><div style="font-size:50px">'+(h.id||'🚫')+'</div><b>'+h.name+'</b><br>'+btn+'</div>'});html+='<button class="btn" onclick="showHome()">⬅️ BACK</button>';ov.innerHTML=html}
-function buyOutfit(id){let o=outfits.find(x=>x.id==id);if(bank<o.price){alert('Not enough coins! Go play!');return}bank-=o.price;unlocked.push(id);curOutfit=id;s('winSnd');saveShop();alert('🎉 You bought '+o.name+'!');openShop();applyOutfit()}
-function wearOutfit(id){curOutfit=id;saveShop();applyOutfit();openShop()}
-function buyHat(id){let h=hats.find(x=>x.id==id);if(bank<h.price){alert('Not enough coins!');return}bank-=h.price;unlockedHats.push(id);curHat=id;s('winSnd');saveShop();alert('🎉 You bought '+h.name+'!');openShop();applyOutfit()}
-function wearHat(id){curHat=id;saveShop();applyOutfit();openShop()}
-function toggleMusic(){musicOn=!musicOn;if(musicOn)playMusic();else stopMusic();showHome()}
-function challenge(){let txt='I score '+Math.floor(score)+' for KNUST RUN by Ohwuraku! Can you beat me? '+location.href;if(navigator.share)navigator.share({text:txt});else prompt('Copy & send WhatsApp:',txt)}
+function showHome(){document.getElementById('ov').style.display='flex';document.getElementById('ov').innerHTML='<h1 style="color:gold;font-size:42px">KNUST RUN</h1><p>By Ohwuraku 👑 | Bank: '+bank+' 🪙 | Best: '+best+'</p><input id="nm" value="'+playerName+'" placeholder="Your Name"><br><button class="btn" onclick="start()">▶ PLAY - TAP TO START</button><button class="btn" style="background:#ff6b9d" onclick="openShop()">👕 SHOP</button><p style="font-size:12px">Swipe: 👈👉 Lane, ⬆️ Jump, ⬇️ Roll</p>'}
+function openShop(){let ov=document.getElementById('ov');ov.style.display='flex';let h='<h1 style="color:gold">👕 SHOP</h1><p style="background:gold;color:#000;padding:6px 12px;border-radius:20px">BANK: '+bank+' 🪙</p>';outfits.forEach(o=>{let has=unlocked.includes(o.id);let btn=has?(curOutfit==o.id?'<b style="color:green">✅ WEARING</b>':'<button class="btn2" onclick="wearOutfit(\''+o.id+'\')">WEAR</button>'):(bank>=o.price?'<button class="btn" onclick="buyOutfit(\''+o.id+'\')">BUY '+o.price+' 🪙</button>':'<button class="btn2" disabled>🔒 Need '+o.price+'</button>');h+='<div class="shopCard"><img src="'+o.id+'" onerror="this.src=\'kwame.png\'"><br><b>'+o.name+'</b><br>'+btn+'</div>'});h+='<button class="btn" onclick="showHome()">⬅️ BACK</button>';ov.innerHTML=h}
+function buyOutfit(id){let o=outfits.find(x=>x.id==id);if(bank<o.price)return alert('Need more coins!');bank-=o.price;unlocked.push(id);curOutfit=id;saveShop();alert('Bought '+o.name);openShop()}
+function wearOutfit(id){curOutfit=id;saveShop();let im=document.getElementById('kwameImg');if(im)im.src=id;openShop()}
 function move(d){if(!playing||paused)return;lane=Math.max(0,Math.min(2,lane+d));pos()}
-function doJump(){if(!playing||paused||jump)return;jump=true;s('jumpSnd');let p=document.getElementById('player');p.style.bottom='20%';setTimeout(()=>{p.style.bottom='2%';jump=false},600)}
-function doRoll(){if(!playing||paused||roll)return;roll=true;s('rollSnd');let p=document.getElementById('player');p.style.transform='translateX(-50%) scaleY(.6)';setTimeout(()=>{p.style.transform='translateX(-50%) scaleY(1)';roll=false},550)}
+function doJump(){if(!playing||paused||jump)return;jump=true;s('jumpSnd');let p=document.getElementById('player');p.style.bottom='22%';setTimeout(()=>{p.style.bottom='5%';jump=false},600)}
+function doRoll(){if(!playing||paused||roll)return;roll=true;let p=document.getElementById('player');p.style.transform='translateX(-50%) scaleY(.6)';setTimeout(()=>{p.style.transform='translateX(-50%) scaleY(1)';roll=false},550)}
 let tx=0,ty=0;document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>Math.abs(dy)){if(dx>25)move(1);else if(dx<-25)move(-1)}else{if(dy<-25)doJump();else if(dy>25)doRoll()}});
 document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1);if(e.key=='ArrowUp')doJump();if(e.key=='ArrowDown')doRoll()});
-function pauseGame(){if(!playing)return;paused=!paused;if(paused){stopMusic();document.getElementById('ov').style.display='flex';document.getElementById('ov').innerHTML='<h1>⏸️ PAUSED</h1><p>'+(playerName||'Kwame')+' - Score: '+Math.floor(score)+' | Coins: '+coins+' | Keys: '+keys+' | Board: '+(hasBoard?'YES':'NO')+' | Best: '+best+' | Bank: '+bank+' 🪙</p><button class="btn" onclick="resume()">▶ RESUME</button><button class="btn" style="background:#ff6b9d" onclick="openShop()">👕 SHOP</button><button class="btn2" onclick="showHome()">🏠 HOME</button>'}else resume()}
-function resume(){paused=false;document.getElementById('ov').style.display='none';playMusic()}
-function useBoard(){if(hasBoard){alert('Board already ON!')}else if(bank>=50){bank-=50;hasBoard=true;document.getElementById('bd').textContent='1';saveShop();alert('🛹 Board ON! E go save you 1 time!')}else alert('Need 50 coins for Board!')}
-function useMagnet(){magnet=true;alert('🧲 Magnet ON! Coins go come to you!');setTimeout(()=>{magnet=false},8000)}
+function pauseGame(){if(!playing)return;paused=!paused;if(paused){document.getElementById('ov').style.display='flex';document.getElementById('ov').innerHTML='<h1>⏸️ PAUSED</h1><p>Score: '+Math.floor(score)+' | Coins: '+coins+' | Bank: '+bank+'</p><button class="btn" onclick="resume()">▶ RESUME</button><button class="btn2" onclick="showHome()">🏠 HOME</button>'}else resume()}
+function resume(){paused=false;document.getElementById('ov').style.display='none'}
+function useBoard(){if(bank>=50){bank-=50;hasBoard=true;saveShop();alert('🛹 Board ON!')}else alert('Need 50 coins!')}
+function useMagnet(){magnet=true;alert('🧲 Magnet ON!');setTimeout(()=>magnet=false,8000)}
 function useJet(){if(!jetpack)activateJet()}
-function start(){let n=document.getElementById('nm')?.value.trim();if(n){playerName=n;localStorage.setItem('knust_name',n)}document.getElementById('ov').style.display='none';playing=true;paused=false;score=0;coins=0;stumble=0;sec=0;dist=0;hasBoard=false;shield=false;objs.forEach(o=>o.el.remove());trotros.forEach(t=>t.el.remove());objs=[];trotros=[];clearInterval(timer);timer=setInterval(()=>{if(playing&&!paused)sec++},1000);setBG();playMusic();applyOutfit();loop()}
-function spawnCoinLine(){let l=Math.floor(Math.random()*3);for(let k=0;k<5;k++){let el=document.createElement('div');el.className='obj';el.textContent='🪙';document.getElementById('g').appendChild(el);objs.push({el,lane:l,y:32-k*4,txt:'💰'})}}
-function spawnTrotro(){let l=Math.floor(Math.random()*3);let el=document.createElement('div');el.className='trotro';el.innerHTML='🚌<br>🚌 TROTRO 🚌<br>🚌';document.getElementById('g').appendChild(el);trotros.push({el,lane:l,y:32})}
-function spawnBarrier(){let l=Math.floor(Math.random()*3);let el=document.createElement('div');el.className='obj';el.textContent='🚧';document.getElementById('g').appendChild(el);objs.push({el,lane:l,y:32,txt:'🚧'})}
-function spawnGift(){let l=Math.floor(Math.random()*3);let r=Math.random();let txt=r<0.3?'🎁':r<0.5?'🔑':r<0.7?'🛹':r<0.85?'🧲':'🚀';let el=document.createElement('div');el.className='obj';el.textContent=txt;document.getElementById('g').appendChild(el);objs.push({el,lane:l,y:32,txt:txt})}
-function activateJet(){jetpack=true;s('jetSnd');document.getElementById('jet').style.display='block';let p=document.getElementById('player');p.innerHTML='<div style="font-size:150px">🚀</div>';setTimeout(()=>{jetpack=false;document.getElementById('jet').style.display='none';p.innerHTML='<div id="hatLayer">'+curHat+'</div><img src="'+curOutfit+'" id="kwameImg" onerror="this.style.display=\'none\'">';},8000)}
-function addCoin(n){coins+=n;bank+=n;document.getElementById('co').textContent=coins;document.getElementById('taskP').textContent=Math.min(50,coins)+'/50';saveShop()}
-function loop(){if(!playing)return;if(!paused){score++;dist++;speed+=0.002;document.getElementById('sc').textContent=Math.floor(score);document.getElementById('dist').textContent=dist+'m';setBG();switchBeat();let r=Math.random();if(r<0.025)spawnCoinLine();else if(r<0.045)spawnTrotro();else if(r<0.055)spawnBarrier();else if(r<0.065)spawnGift();
-for(let i=trotros.length-1;i>=0;i--){let t=trotros[i];t.y+=speed*1.35;if(t.y>110){t.el.remove();trotros.splice(i,1);continue}let f=(t.y-32)/68;let w=70+180*f;let h=80+180*f;t.el.style.top=t.y+'%';t.el.style.left=laneX(t.lane,t.y)+'%';t.el.style.width=w+'px';t.el.style.height=h+'px';t.el.style.fontSize=(18+30*f)+'px';t.el.style.zIndex=Math.floor(t.y);if(t.y>70&&t.y<95&&t.lane==lane&&!jump&&!jetpack){if(hasBoard){hasBoard=false;document.getElementById('bd').textContent='0';alert('🛹 Board break!');trotros.splice(i,1);t.el.remove();continue}if(shield){shield=false;alert('🛡️ Shield save you!');trotros.splice(i,1);t.el.remove();continue}stumble++;trotros.splice(i,1);t.el.remove();let ch=document.getElementById('chase');ch.style.fontSize=(52+stumble*18)+'px';if(stumble>=2){caught();return}}}
-for(let i=objs.length-1;i>=0;i--){let o=objs[i];o.y+=speed*1.4;if(o.y>94){o.el.remove();objs.splice(i,1);continue}let scale=0.25+(o.y-32)/62*1.3;let fs=o.txt=='🚧'?70*scale+25:52*scale+16;o.el.style.top=o.y+'%';o.el.style.left=laneX(o.lane,o.y)+'%';o.el.style.fontSize=fs+'px';o.el.style.zIndex=Math.floor(o.y);if(magnet&&o.txt=='💰'){o.lane=lane}if(o.y>78&&o.y<88&&o.lane==lane){if(o.txt=='💰'){s('coinSnd');addCoin(1);if(coins==50){s('winSnd');alert('🎯 MISSION COMPLETE!')}o.el.remove();objs.splice(i,1)}else if(o.txt=='🔑'){keys++;s('coinSnd');o.el.remove();objs.splice(i,1)}else if(o.txt=='🎁'){s('coinSnd');addCoin(2);o.el.remove();objs.splice(i,1)}else if(o.txt=='🛹'){hasBoard=true;document.getElementById('bd').textContent='1';alert('🛹 Board Got!');o.el.remove();objs.splice(i,1)}else if(o.txt=='🧲'){useMagnet();o.el.remove();objs.splice(i,1)}else if(o.txt=='🚀'){activateJet();o.el.remove();objs.splice(i,1)}else if(o.txt=='🚧'&&!jump&&!roll&&!jetpack){stumble++;o.el.remove();objs.splice(i,1);if(stumble>=2){caught();return}}}}}}requestAnimationFrame(loop)}
-function caught(){playing=false;clearInterval(timer);stopMusic();s('hornSnd');if(score>best){best=Math.floor(score);localStorage.setItem('knust_best',best)}saveShop();let ov=document.getElementById('ov');ov.style.display='flex';ov.innerHTML='<h1>CAUGHT! 💥</h1><p>Lecturer: Got you, '+(playerName||'Kwame')+'!</p><p>Score: '+Math.floor(score)+' | Coins: '+coins+' | Bank: '+bank+' 🪙 | Best: '+best+'</p>'+(keys>0?'<button class="btn" onclick="saveMe()">🔑 SAVE ME - Use 1 Key ('+keys+' left)</button>':'<p>No Keys! Collect 🔑</p>')+'<button class="btn2" onclick="start()">🔄 RUN AGAIN</button><button class="btn" style="background:#ff6b9d" onclick="openShop()">👕 SHOP</button><button class="btn2" onclick="showHome()">🏠 HOME</button>';}
-function saveMe(){keys--;s('winSnd');stumble=0;playing=true;document.getElementById('ov').style.display='none';document.getElementById('chase').style.fontSize='52px';playMusic();alert('🙏 Please Sir, sorry Sir! RUN!');loop()}
-pos();showHome();
+function start(){let n=document.getElementById('nm')?.value.trim();if(n){playerName=n;localStorage.setItem('knust_name',n)}document.getElementById('ov').style.display='none';playing=true;paused=false;score=0;coins=0;dist=0;stumble=0;objs.forEach(o=>o.el.remove());trotros.forEach(t=>t.el.remove());objs=[];trotros=[];try{document.getElementById('music').play().catch(()=>{})}catch(e){}pos()}
+function spawnCoinLine(){let l=Math.floor(Math.random()*3);for(let k=0;k<5;k++){let el=document.createElement('div');el.className='obj';el.textContent='🪙';document.getElementById('g').appendChild(el);objs.push({el,lane:l,y:30-k*4,txt:'💰'})}}
+function spawnTrotro(){let l=Math.floor(Math.random()*3);let el=document.createElement('div');el.className='trotro';el.innerHTML='🚌 TROTRO 🚌';document.getElementById('g').appendChild(el);trotros.push({el,lane:l,y:30})}
+function spawnBarrier(){let l=Math.floor(Math.random()*3);let el=document.createElement('div');el.className='obj';el.textContent='🚧';document.getElementById('g').appendChild(el);objs.push({el,lane:l,y:30,txt:'🚧'})}
+function spawnGift(){let l=Math.floor(Math.random()*3);let r=Math.random();let txt=r<0.4?'🎁':r<0.6?'🔑':r<0.8?'🛹':'🚀';let el=document.createElement('div');el.className='obj';el.textContent=txt;document.getElementById('g').appendChild(el);objs.push({el,lane:l,y:30,txt})}
+function activateJet(){jetpack=true;s('jetSnd');let p=document.getElementById('player');p.innerHTML='<div style="font-size:130px">🚀</div>';setTimeout(()=>{jetpack=false;p.innerHTML='<img src="'+curOutfit+'" id="kwameImg" onerror="this.outerHTML=\'<div style=\\\'font-size:110px\\\'>🏃🏿‍♂️</div>\'">';},7000)}
+function loop(){
+try{
+if(playing&&!paused){score++;dist++;speed+=0.001;document.getElementById('sc').textContent=Math.floor(score);document.getElementById('dist').textContent=dist+'m';document.getElementById('debug').textContent='RUNNING '+Math.floor(score);let r=Math.random();if(r<0.03)spawnCoinLine();else if(r<0.05)spawnTrotro();else if(r<0.06)spawnBarrier();else if(r<0.07)spawnGift();
+for(let i=trotros.length-1;i>=0;i--){let t=trotros[i];t.y+=speed*1.3;if(t.y>110){t.el.remove();trotros.splice(i,1);continue}let f=(t.y-30)/70;let w=70+180*f;let h=80+170*f;t.el.style.top=t.y+'%';t.el.style.left=laneX(t.lane,t.y)+'%';t.el.style.width=w+'px';t.el.style.height=h+'px';t.el.style.fontSize=(16+30*f)+'px';if(t.y>70&&t.y<95&&t.lane==lane&&!jump&&!jetpack){if(hasBoard){hasBoard=false;alert('🛹 Board break!');trotros.splice(i,1);t.el.remove();continue}stumble++;trotros.splice(i,1);t.el.remove();if(stumble>=2){caught();return}}}
+for(let i=objs.length-1;i>=0;i--){let o=objs[i];o.y+=speed*1.4;if(o.y>94){o.el.remove();objs.splice(i,1);continue}let sc=0.25+(o.y-30)/62*1.3;o.el.style.top=o.y+'%';o.el.style.left=laneX(o.lane,o.y)+'%';o.el.style.fontSize=(o.txt=='🚧'?70*sc+25:52*sc+16)+'px';if(magnet&&o.txt=='💰')o.lane=lane;if(o.y>78&&o.y<88&&o.lane==lane){if(o.txt=='💰'){coins++;bank++;document.getElementById('co').textContent=coins;document.getElementById('taskP').textContent=Math.min(50,coins)+'/50';s('coinSnd');saveShop();o.el.remove();objs.splice(i,1)}else if(o.txt=='🔑'){keys++;s('coinSnd');o.el.remove();objs.splice(i,1)}else if(o.txt=='🎁'){coins+=2;bank+=2;document.getElementById('co').textContent=coins;s('coinSnd');saveShop();o.el.remove();objs.splice(i,1)}else if(o.txt=='🛹'){hasBoard=true;alert('🛹 Board Got!');o.el.remove();objs.splice(i,1)}else if(o.txt=='🚀'){activateJet();o.el.remove();objs.splice(i,1)}else if(o.txt=='🚧'&&!jump&&!roll&&!jetpack){stumble++;o.el.remove();objs.splice(i,1);if(stumble>=2){caught();return}}}}}
+}catch(e){document.getElementById('debug').textContent='ERR:'+e.message}
+requestAnimationFrame(loop)}
+function caught(){playing=false;s('hornSnd');if(score>best){best=Math.floor(score);localStorage.setItem('knust_best',best)}saveShop();let ov=document.getElementById('ov');ov.style.display='flex';ov.innerHTML='<h1>CAUGHT! 💥</h1><p>Score: '+Math.floor(score)+' | Coins: '+coins+' | Bank: '+bank+' | Best: '+best+'</p>'+(keys>0?'<button class="btn" onclick="saveMe()">🔑 SAVE ME ('+keys+')</button>':'')+'<button class="btn2" onclick="start()">🔄 RUN AGAIN</button><button class="btn" style="background:#ff6b9d" onclick="openShop()">👕 SHOP</button><button class="btn2" onclick="showHome()">🏠 HOME</button>'}
+function saveMe(){keys--;stumble=0;playing=true;document.getElementById('ov').style.display='none';alert('Please Sir! RUN!');}
+pos();showHome();loop();
 </script></body></html>
